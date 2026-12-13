@@ -41,3 +41,20 @@ docker inspect --format '{{.State.Health.Status}}' notes-api
 docker stop notes-api
 docker rm notes-api
 ```
+
+## Стартиране с Compose
+
+### Стартиране и изграждане (up)
+```bash
+docker compose up -d --build
+```
+
+### Проверка на статус и логове (ps, logs)
+```bash
+docker compose ps
+docker compose logs -f app
+```
+
+### Спиране и разлика между `down` и `down -v`
+- `docker compose down` — спира и изтрива контейнерите и мрежата, но **запазва** именуваните volumes (данните в базата остават).
+- `docker compose down -v` — спира и изтрива контейнерите, мрежата **и всички volumes** (данните в базата се изтриват безвъзвратно).
