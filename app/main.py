@@ -82,3 +82,5 @@ def get_note(note_id: int, repo: Repository) -> Note:
     if note is None:
         raise HTTPException(status_code=404, detail="Note not found")
     return note
+
+
